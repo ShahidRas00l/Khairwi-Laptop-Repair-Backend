@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Invoice</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <style>
+      body {
+          padding: 20px;
+          font-family: Arial;
+      }
+    .invoice-header {
+      margin-bottom: 30px;
+    }
+    .logo {
+      max-height: 80px;
+    }
+    .company-info p {
+      margin: 0;
+      line-height: 1.4;
+    }
+    .invoice-details p {
+      margin: 0;
+      line-height: 1.4;
+    }
+    .table th, .table td {
+      vertical-align: middle;
+    }
+    .footer-card {
+      margin-top: 30px;
+      padding: 20px;
+      border: 1px solid #dee2e6;
+      border-radius: 5px;
+      background-color: #f8f9fa;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="row invoice-header">
+      <div class="col-md-6">
+        <!-- Replace src with your company logo if needed -->
+        <img src="data:image/png;base64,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" alt="Company Logo" class="logo mb-3">
+        <div class="company-info">
+          <p><strong>TekSkills Consulting Pvt Ltd</strong></p>
+          <p>402, 4th Floor, Babukhan Rasheed Plaza,</p>
+          <p>Opp. Erramanzil Bus Stop, Somajiguda,</p>
+          <p>Hyderabad - 500082, Telangana, India</p>
+          <p>GST: 36AADCT9789R1ZH</p>
+        </div>
+      </div>
+      <div class="col-md-6 text-end invoice-details">
+        <h3>Invoice</h3>
+        <p><strong>Invoice No:</strong> INV-001</p>
+        <p><strong>Date:</strong> 07-07-2025</p>
+        <p><strong>Due Date:</strong> 21-07-2025</p>
+      </div>
+    </div>
+
+    <!-- Client Info -->
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <h5>Bill To:</h5>
+        <p><strong>Client Company Name</strong></p>
+        <p>Client Address Line 1</p>
+        <p>Client Address Line 2</p>
+        <p>City, State, ZIP</p>
+        <p>Country</p>
+      </div>
+    </div>
+
+    <!-- Invoice Table -->
+    <table class="table table-bordered">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Description</th>
+          <th class="text-end">Quantity</th>
+          <th class="text-end">Unit Price</th>
+          <th class="text-end">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Software Development Services</td>
+          <td class="text-end">1</td>
+          <td class="text-end">₹100,000</td>
+          <td class="text-end">₹100,000</td>
+        </tr>
+        <!-- Add more items as needed -->
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4" class="text-end"><strong>Subtotal</strong></td>
+          <td class="text-end">₹100,000</td>
+        </tr>
+        <tr>
+          <td colspan="4" class="text-end"><strong>Tax (18%)</strong></td>
+          <td class="text-end">₹18,000</td>
+        </tr>
+        <tr>
+          <td colspan="4" class="text-end"><strong>Total</strong></td>
+          <td class="text-end">₹118,000</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <!-- Footer Card with Payment Terms -->
+    <div class="footer-card">
+      <h5>Payment Terms</h5>
+      <p>
+        Payment is due within 14 days from the invoice date. Please make payments to the following bank account:
+      </p>
+      <p><strong>Bank Name:</strong> ABC Bank</p>
+      <p><strong>Account Name:</strong> TekSkills Consulting Pvt Ltd</p>
+      <p><strong>Account Number:</strong> 1234567890</p>
+      <p><strong>IFSC Code:</strong> ABCD0123456</p>
+      <p><strong>SWIFT Code:</strong> ABCDINBBXXX</p>
+      <p>
+        If you have any questions about this invoice, please contact us at
+        <a href="mailto:accounts@tekskills.in">accounts@tekskills.in</a> or call +91-40-1234-5678.
+      </p>
+    </div>
+
+  </div>
+
+</body>
+</html>

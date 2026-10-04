@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Advertisement.Web.Api</name>
+    </assembly>
+    <members>
+        <member name="M:Advertisement.Web.Api.Controllers.V1.UserManagement.AccountController.TokenRequest(Advertisement.Application.Features.Users.Queries.TokenRequest.UserTokenRequestQuery)">
+            <summary>
+            This method is used to send otp on phone number
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,7 @@
+using Advertisement.Application.Features.Stores.Dtos;
+using Advertisement.Application.Models.Common;
+using Mediator;
+
+namespace Advertisement.Application.Features.Stores.Commands;
+
+public record CreateStoreCommand(CreateStoreDto Store) : IRequest<OperationResult<bool>>;
