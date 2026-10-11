@@ -9,6 +9,9 @@ public class Customer : BaseEntity<int>
     public string Email { get; set; } = string.Empty;
     public Store Store { get; set; } = default!;
 
+    // Portal (end-user) login account linked to this customer record
+    public int? UserId { get; set; }
+
     // Factory method for creating a new customer
     public static Customer Create(string name, string phoneNumber, string email, int storeId)
     {

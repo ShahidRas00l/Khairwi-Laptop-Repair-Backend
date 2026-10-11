@@ -24,6 +24,17 @@ public class SeedDataBase(AppUserManager userManager, AppRoleManager roleManager
             await roleManager.CreateAsync(role);
         }
 
+        if (!roleManager.Roles.AsNoTracking().Any(r => r.Name.Equals("Customer")))
+        {
+            var customerRole = new Role
+            {
+                Name = "Customer",
+                DisplayName = "Customer"
+            };
+
+            await roleManager.CreateAsync(customerRole);
+        }
+
         if (!userManager.Users.AsNoTracking().Any(u => u.UserName.Equals("admin")))
         {
             var user = new User

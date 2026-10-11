@@ -6,5 +6,6 @@ public enum RepairDeviceType
     Mobile = 2,
     Tablet = 3,
     LCD = 4,
-    Other = 5
+    Other = 5,
+    Desktop = 6
 }

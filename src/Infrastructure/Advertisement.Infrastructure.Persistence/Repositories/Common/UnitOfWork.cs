@@ -44,6 +44,10 @@ public class UnitOfWork : IUnitOfWork
     public IWalkInPurchaseTransferLogRepository WalkInPurchaseTransferLogRepository { get; }
     public IBookRepairRepository BookRepairRepository { get; }
     public ICurrencyRepository CurrencyRepository { get; }
+    public IQuickFixRepository QuickFixRepository { get; }
+    public ICustomerQueryRepository CustomerQueryRepository { get; }
+    public IPortalRepository PortalRepository { get; }
+    public IEndUserRepository EndUserRepository { get; }
 
     public UnitOfWork(ApplicationDbContext db, IMapper mapper)
     {
@@ -85,6 +89,10 @@ public class UnitOfWork : IUnitOfWork
         WalkInPurchaseTransferLogRepository = new WalkInPurchaseTransferLogRepository(_db);
         BookRepairRepository = new BookRepairRepository(_db, mapper);
         CurrencyRepository = new CurrencyRepository(_db);
+        QuickFixRepository = new QuickFixRepository(_db);
+        CustomerQueryRepository = new CustomerQueryRepository(_db);
+        PortalRepository = new PortalRepository(_db, mapper);
+        EndUserRepository = new EndUserRepository(_db);
     }
 
     public Task CommitAsync()

@@ -20,4 +20,10 @@ public enum AppPermission
     LabRepair = 17,
     BookRepair = 18,
     Currencies = 19,
+    PortalOrders = 20,
+    PortalRepairs = 21,
+    PortalQuickFix = 22,
+    PortalQueries = 23,
+    EndUsers = 24,
+    QuickFixes = 25,
 }

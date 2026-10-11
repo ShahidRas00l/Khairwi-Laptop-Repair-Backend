@@ -17,6 +17,7 @@ public class BookRepair : BaseEntity<int>
     public decimal DepositAmount { get; set; }
     public decimal RemainingAmount { get; set; }
     public BookRepairStatus Status { get; set; } = BookRepairStatus.Pending;
+    public int? CustomerId { get; set; }
     public Store Store { get; set; } = default!;
 
     public void Update(

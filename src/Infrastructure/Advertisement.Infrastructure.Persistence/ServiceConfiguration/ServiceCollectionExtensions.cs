@@ -23,6 +23,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IDeviceLogRepository, DeviceLogRepository>();
         services.AddScoped<Advertisement.Application.Services.IDeviceLogService, Advertisement.Application.Services.DeviceLogService>();
         services.AddScoped<Advertisement.Application.Services.IStockManagementService, Advertisement.Application.Services.StockManagementService>();
+        services.AddScoped<Advertisement.Application.Services.IPortalContextService, Advertisement.Application.Services.PortalContextService>();
         services.AddScoped<IFileService, FileService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddDbContext<ApplicationDbContext>(options =>

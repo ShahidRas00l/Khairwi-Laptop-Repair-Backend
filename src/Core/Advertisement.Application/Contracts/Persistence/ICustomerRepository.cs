@@ -11,4 +11,5 @@ public interface ICustomerRepository
     Task DeleteAsync(Customer entity);
     Task<PaginatedResponse<CustomerResponse>> GetAllAsync(CustomerPageParameters pageParameters);
     Task<Customer?> GetByIdAsync(int id);
+    Task<Customer?> GetByUserIdAsync(int userId);
 }

@@ -39,6 +39,10 @@ public interface IUnitOfWork
     public IWalkInPurchaseTransferLogRepository WalkInPurchaseTransferLogRepository { get; }
     public IBookRepairRepository BookRepairRepository { get; }
     public ICurrencyRepository CurrencyRepository { get; }
+    public IQuickFixRepository QuickFixRepository { get; }
+    public ICustomerQueryRepository CustomerQueryRepository { get; }
+    public IPortalRepository PortalRepository { get; }
+    public IEndUserRepository EndUserRepository { get; }
     Task CommitAsync();
     ValueTask RollBackAsync();
 }

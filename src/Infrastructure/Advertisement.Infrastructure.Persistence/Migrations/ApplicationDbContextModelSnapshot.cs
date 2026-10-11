@@ -143,6 +143,9 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("CreatedTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("CustomerId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("DeletedBy")
                         .HasColumnType("int");
 
@@ -518,6 +521,9 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                     b.Property<int?>("StoreId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("StoreId");
@@ -651,6 +657,57 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                         .IsDescending(false, true);
 
                     b.ToTable("CustomerDeviceStatusLogs");
+                });
+
+            modelBuilder.Entity("Advertisement.Domain.Entities.CustomerQuery", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AdminReply")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DeletedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("DeletedTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Message")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Number")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("RepliedTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("StoreId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Subject")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.ToTable("CustomerQueries");
                 });
 
             modelBuilder.Entity("Advertisement.Domain.Entities.DefaultProductSetting", b =>
@@ -800,6 +857,9 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("CreatedTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("CustomerId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("DeletedBy")
                         .HasColumnType("int");
 
@@ -856,6 +916,8 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
 
                     b.HasIndex("PlacedById");
 
@@ -1163,6 +1225,36 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                         {
                             Id = 19,
                             Name = "Currencies"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Name = "Portal Orders"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Name = "Portal Repairs"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Name = "Portal Quick Fix"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Name = "Portal Queries"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Name = "End Users"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Name = "Quick Fixes"
                         });
                 });
 
@@ -1388,6 +1480,77 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("ProductVariants");
+                });
+
+            modelBuilder.Entity("Advertisement.Domain.Entities.QuickFixRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("AssignedTechnicianUserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("AssignedTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("CompletedTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ContactNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DeletedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("DeletedTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeviceName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DeviceType")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Number")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("PreferredDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ResolutionNotes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("StoreId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssignedTechnicianUserId");
+
+                    b.HasIndex("CustomerId");
+
+                    b.ToTable("QuickFixRequests");
                 });
 
             modelBuilder.Entity("Advertisement.Domain.Entities.Return", b =>
@@ -2588,6 +2751,17 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                     b.Navigation("CustomerDevice");
                 });
 
+            modelBuilder.Entity("Advertisement.Domain.Entities.CustomerQuery", b =>
+                {
+                    b.HasOne("Advertisement.Domain.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+                });
+
             modelBuilder.Entity("Advertisement.Domain.Entities.DefaultProductSetting", b =>
                 {
                     b.HasOne("Advertisement.Domain.Entities.Product", "Product")
@@ -2620,11 +2794,17 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("Advertisement.Domain.Entities.Order", b =>
                 {
+                    b.HasOne("Advertisement.Domain.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId");
+
                     b.HasOne("Advertisement.Domain.Entities.User.User", "PlacedBy")
                         .WithMany("Orders")
                         .HasForeignKey("PlacedById")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+
+                    b.Navigation("Customer");
 
                     b.Navigation("PlacedBy");
                 });
@@ -2750,6 +2930,23 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                     b.Navigation("Model");
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("Advertisement.Domain.Entities.QuickFixRequest", b =>
+                {
+                    b.HasOne("Advertisement.Domain.Entities.User.User", "AssignedTechnicianUser")
+                        .WithMany()
+                        .HasForeignKey("AssignedTechnicianUserId");
+
+                    b.HasOne("Advertisement.Domain.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AssignedTechnicianUser");
+
+                    b.Navigation("Customer");
                 });
 
             modelBuilder.Entity("Advertisement.Domain.Entities.Return", b =>

@@ -29,7 +29,8 @@ public record CreateOrderCommand(
     string? Notes,
     string PaymentMethod,
     int Status,
-    List<CreateOrderItemDto> Items
+    List<CreateOrderItemDto> Items,
+    int? CustomerId = null
 ) : IRequest<OperationResult<OrderDetailsResponse>>
 {
 }

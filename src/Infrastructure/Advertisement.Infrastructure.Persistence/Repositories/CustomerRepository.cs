@@ -42,6 +42,12 @@ internal class CustomerRepository(ApplicationDbContext dbContext, IMapper mapper
             .FirstOrDefaultAsync(c => c.Id == id && c.DeletedTime == null);
     }
 
+    public async Task<Customer?> GetByUserIdAsync(int userId)
+    {
+        return await _dbContext.Customers
+            .FirstOrDefaultAsync(c => c.UserId == userId && c.DeletedTime == null);
+    }
+
     public async Task UpdateAsync(Customer entity)
     {
         _dbContext.Customers.Update(entity);

@@ -1,4 +1,5 @@
 ﻿using Advertisement.Application.Features.Users.Commands.Create;
+using Advertisement.Application.Features.EndUsers.Commands;
 using Advertisement.Application.Features.Users.Commands.RefreshUserTokenCommand;
 using Advertisement.Application.Features.Users.Commands.RequestLogout;
 using Advertisement.Application.Features.Users.Commands.SocialLogin;
@@ -32,6 +33,13 @@ public class AccountController(IMediator mediator) : BaseController
             return base.OperationResult(command);
         //var query = await _mediator.Send(new UserTokenRequestQuery(model.PhoneNumber));
         return base.OperationResult(command);
+    }
+
+    [HttpPost("CustomerSignUp")]
+    public async Task<IActionResult> CustomerSignUp([FromBody] CustomerSignUpCommand command)
+    {
+        var result = await _mediator.Send(command);
+        return base.OperationResult(result);
     }
 
     /// <summary>

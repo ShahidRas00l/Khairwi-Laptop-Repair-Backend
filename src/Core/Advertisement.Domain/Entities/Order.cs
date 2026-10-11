@@ -21,6 +21,8 @@ public class Order : BaseEntity<int>
     public string? PaymentIntentStatus { get; set; }
     public int PlacedById { get; set; }
     public User.User PlacedBy { get; set; } = default!;
+    public int? CustomerId { get; set; }
+    public Customer? Customer { get; set; }
     public virtual List<OrderItem> Items { get; set; } = [];
     public virtual List<OrderPaymentMethodLog> PaymentMethodLogs { get; set; } = [];
 }
