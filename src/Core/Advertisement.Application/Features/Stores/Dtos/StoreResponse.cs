@@ -17,4 +17,8 @@ public record StoreResponse
     public string? ApiKey { get; set; }
     public string? SoftwareHouseId { get; set; }
     public string? ResellerId { get; set; }
+    public int? CurrencyId { get; set; }
+    public string? CurrencyCode { get; set; }
+    public string? CurrencyName { get; set; }
+    public string? CurrencySymbol { get; set; }
 }

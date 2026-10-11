@@ -31,4 +31,8 @@ public class Store : BaseEntity<int>
     public string? SoftwareHouseId { get; set; }
 
     public string? ResellerId { get; set; }
+
+    public int? CurrencyId { get; set; }
+
+    public Currency? Currency { get; set; }
 }

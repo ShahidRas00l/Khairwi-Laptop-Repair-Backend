@@ -19,4 +19,5 @@ public enum AppPermission
     Dashboard = 16,
     LabRepair = 17,
     BookRepair = 18,
+    Currencies = 19,
 }

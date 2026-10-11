@@ -41,6 +41,7 @@ public class ApplicationDbContext : IdentityDbContext<User, Role, int, UserClaim
     public DbSet<ReturnItem> ReturnItems { get; set; }
     public DbSet<PaidOut> PaidOuts { get; set; }
     public DbSet<Store> Stores { get; set; }
+    public DbSet<Currency> Currencies { get; set; }
     public DbSet<CaseSeries> CaseSeries { get; set; }
     public DbSet<CaseType> CaseTypes { get; set; }
     public DbSet<StockAdjustment> StockAdjustments { get; set; }

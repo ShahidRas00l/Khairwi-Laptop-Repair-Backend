@@ -12,6 +12,11 @@ public class GetStoreByIdQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<
         var store = await unitOfWork.StoreRepository.GetByIdAsync(request.Id);
         if (store == null)
             return OperationResult<StoreResponse>.FailureResult("Store not found");
+
+        Domain.Entities.Currency? currency = null;
+        if (store.CurrencyId.HasValue)
+            currency = await unitOfWork.CurrencyRepository.GetByIdAsync(store.CurrencyId.Value);
+
         var response = new StoreResponse
         {
             Id = store.Id,
@@ -28,6 +33,10 @@ public class GetStoreByIdQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<
             ApiKey = store.ApiKey,
             SoftwareHouseId = store.SoftwareHouseId,
             ResellerId = store.ResellerId,
+            CurrencyId = currency?.Id,
+            CurrencyCode = currency?.Code,
+            CurrencyName = currency?.Name,
+            CurrencySymbol = currency?.Symbol,
         };
         return OperationResult<StoreResponse>.SuccessResult(response);
     }

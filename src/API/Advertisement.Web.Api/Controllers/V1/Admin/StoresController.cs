@@ -82,6 +82,15 @@ public class StoresController(ISender sender, IIdentityService identityService) 
         return base.OperationResult(result);
     }
 
+    [HttpPost("SetCurrency")]
+    public async Task<IActionResult> SetCurrency([FromBody] UpdateStoreCurrencyDto dto)
+    {
+        var id = dto.StoreId ?? identityService.GetStoreId();
+        var cmd = new UpdateStoreCurrencyCommand(id!.Value, dto.CurrencyId);
+        var result = await sender.Send(cmd);
+        return base.OperationResult(result);
+    }
+
     [HttpGet("AvailableTerminals")]
     public async Task<IActionResult> GetAvailableTerminals([FromQuery] int? storeId)
     {

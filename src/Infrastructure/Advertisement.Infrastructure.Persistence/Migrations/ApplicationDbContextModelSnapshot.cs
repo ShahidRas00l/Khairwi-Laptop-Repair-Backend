@@ -349,6 +349,137 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                     b.ToTable("Colors");
                 });
 
+            modelBuilder.Entity("Advertisement.Domain.Entities.Currency", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Symbol")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Currencies");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Code = "GBP",
+                            IsActive = true,
+                            Name = "British Pound",
+                            Symbol = "£"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "PKR",
+                            IsActive = true,
+                            Name = "Pakistani Rupee",
+                            Symbol = "Rs"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Code = "USD",
+                            IsActive = true,
+                            Name = "US Dollar",
+                            Symbol = "$"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Code = "EUR",
+                            IsActive = true,
+                            Name = "Euro",
+                            Symbol = "€"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Code = "AED",
+                            IsActive = true,
+                            Name = "UAE Dirham",
+                            Symbol = "AED"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Code = "SAR",
+                            IsActive = true,
+                            Name = "Saudi Riyal",
+                            Symbol = "SAR"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Code = "INR",
+                            IsActive = true,
+                            Name = "Indian Rupee",
+                            Symbol = "₹"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Code = "CAD",
+                            IsActive = true,
+                            Name = "Canadian Dollar",
+                            Symbol = "CA$"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Code = "AUD",
+                            IsActive = true,
+                            Name = "Australian Dollar",
+                            Symbol = "A$"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Code = "TRY",
+                            IsActive = true,
+                            Name = "Turkish Lira",
+                            Symbol = "₺"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Code = "BDT",
+                            IsActive = true,
+                            Name = "Bangladeshi Taka",
+                            Symbol = "৳"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Code = "NPR",
+                            IsActive = true,
+                            Name = "Nepalese Rupee",
+                            Symbol = "Rs"
+                        });
+                });
+
             modelBuilder.Entity("Advertisement.Domain.Entities.Customer", b =>
                 {
                     b.Property<int>("Id")
@@ -1027,6 +1158,11 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                         {
                             Id = 18,
                             Name = "Book Repair"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Name = "Currencies"
                         });
                 });
 
@@ -1469,6 +1605,9 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("CreatedTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("CurrencyId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("DeletedBy")
                         .HasColumnType("int");
 
@@ -1516,6 +1655,8 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CurrencyId");
 
                     b.ToTable("Stores");
                 });
@@ -2667,6 +2808,16 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
                     b.Navigation("ProductStock");
                 });
 
+            modelBuilder.Entity("Advertisement.Domain.Entities.Store", b =>
+                {
+                    b.HasOne("Advertisement.Domain.Entities.Currency", "Currency")
+                        .WithMany("Stores")
+                        .HasForeignKey("CurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Currency");
+                });
+
             modelBuilder.Entity("Advertisement.Domain.Entities.StoreDevice", b =>
                 {
                     b.HasOne("Advertisement.Domain.Entities.Store", "Store")
@@ -2866,6 +3017,11 @@ namespace Advertisement.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Advertisement.Domain.Entities.Category", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("Advertisement.Domain.Entities.Currency", b =>
+                {
+                    b.Navigation("Stores");
                 });
 
             modelBuilder.Entity("Advertisement.Domain.Entities.Order", b =>

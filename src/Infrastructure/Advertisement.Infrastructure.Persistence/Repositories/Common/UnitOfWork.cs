@@ -43,7 +43,8 @@ public class UnitOfWork : IUnitOfWork
     public ICustomerDeviceStatusLogRepository CustomerDeviceStatusLogRepository { get; }
     public IWalkInPurchaseTransferLogRepository WalkInPurchaseTransferLogRepository { get; }
     public IBookRepairRepository BookRepairRepository { get; }
-    
+    public ICurrencyRepository CurrencyRepository { get; }
+
     public UnitOfWork(ApplicationDbContext db, IMapper mapper)
     {
         _db = db;
@@ -83,6 +84,7 @@ public class UnitOfWork : IUnitOfWork
         CustomerDeviceStatusLogRepository = new CustomerDeviceStatusLogRepository(_db, mapper);
         WalkInPurchaseTransferLogRepository = new WalkInPurchaseTransferLogRepository(_db);
         BookRepairRepository = new BookRepairRepository(_db, mapper);
+        CurrencyRepository = new CurrencyRepository(_db);
     }
 
     public Task CommitAsync()

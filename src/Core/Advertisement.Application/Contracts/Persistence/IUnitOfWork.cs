@@ -38,6 +38,7 @@ public interface IUnitOfWork
     public ICustomerDeviceStatusLogRepository CustomerDeviceStatusLogRepository { get; }
     public IWalkInPurchaseTransferLogRepository WalkInPurchaseTransferLogRepository { get; }
     public IBookRepairRepository BookRepairRepository { get; }
+    public ICurrencyRepository CurrencyRepository { get; }
     Task CommitAsync();
     ValueTask RollBackAsync();
 }
