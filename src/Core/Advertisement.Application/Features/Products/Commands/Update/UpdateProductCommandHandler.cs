@@ -37,6 +37,7 @@ public class UpdateProductCommandHandler(IUnitOfWork unitOfWork, IFileService fi
         product.Ram = request.Ram;
         product.StorageCapacity = request.StorageCapacity;
         product.SupplierId = request.SupplierId;
+        product.IsTrending = request.IsTrending;
 
 
         if (request.Image is not null)

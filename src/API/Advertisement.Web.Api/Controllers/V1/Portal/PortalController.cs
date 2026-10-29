@@ -2,6 +2,7 @@ using Advertisement.Application.Common;
 using Advertisement.Application.Features.CustomerQueries;
 using Advertisement.Application.Features.CustomerQueries.Dtos;
 using Advertisement.Application.Features.PortalCart;
+using Advertisement.Application.Features.PortalContent;
 using Advertisement.Application.Features.PortalMe;
 using Advertisement.Application.Features.PortalOrders;
 using Advertisement.Application.Features.PortalRepairs;
@@ -111,6 +112,27 @@ public class PortalController(ISender sender) : BaseController
     public async Task<IActionResult> ShopFacets([FromQuery] int? categoryId, [FromQuery] string? search)
     {
         var result = await sender.Send(new PortalShopFacetsQuery(categoryId, search));
+        return base.OperationResult(result);
+    }
+
+    [HttpGet("Home")]
+    public async Task<IActionResult> Home()
+    {
+        var result = await sender.Send(new PortalHomeQuery());
+        return base.OperationResult(result);
+    }
+
+    [HttpGet("Blogs")]
+    public async Task<IActionResult> Blogs()
+    {
+        var result = await sender.Send(new PortalBlogsQuery());
+        return base.OperationResult(result);
+    }
+
+    [HttpGet("Blogs/{slug}")]
+    public async Task<IActionResult> BlogDetails(string slug)
+    {
+        var result = await sender.Send(new PortalBlogDetailsQuery(slug));
         return base.OperationResult(result);
     }
 

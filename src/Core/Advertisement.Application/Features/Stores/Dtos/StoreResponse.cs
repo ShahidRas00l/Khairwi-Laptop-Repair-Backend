@@ -21,4 +21,6 @@ public record StoreResponse
     public string? CurrencyCode { get; set; }
     public string? CurrencyName { get; set; }
     public string? CurrencySymbol { get; set; }
+    public string? WhatsAppNumber { get; set; }
+    public string? StoreHours { get; set; }
 }

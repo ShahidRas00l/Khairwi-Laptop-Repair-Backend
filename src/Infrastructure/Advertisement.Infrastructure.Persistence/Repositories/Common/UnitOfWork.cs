@@ -48,6 +48,7 @@ public class UnitOfWork : IUnitOfWork
     public ICustomerQueryRepository CustomerQueryRepository { get; }
     public IPortalRepository PortalRepository { get; }
     public IEndUserRepository EndUserRepository { get; }
+    public IPortalContentRepository PortalContentRepository { get; }
 
     public UnitOfWork(ApplicationDbContext db, IMapper mapper)
     {
@@ -93,6 +94,7 @@ public class UnitOfWork : IUnitOfWork
         CustomerQueryRepository = new CustomerQueryRepository(_db);
         PortalRepository = new PortalRepository(_db, mapper);
         EndUserRepository = new EndUserRepository(_db);
+        PortalContentRepository = new PortalContentRepository(_db);
     }
 
     public Task CommitAsync()

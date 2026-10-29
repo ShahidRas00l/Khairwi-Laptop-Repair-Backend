@@ -21,6 +21,7 @@ public class Product : BaseEntity<int>
     public string? Color { get; set; }
     public int Status { get; set; } // 1-Active 2-InActive
     public bool IsDefault { get; set; }
+    public bool IsTrending { get; set; }
     public int SortNumber { get; set; }
     public int Stock { get; set; }
     public int? SupplierId { get; set; }

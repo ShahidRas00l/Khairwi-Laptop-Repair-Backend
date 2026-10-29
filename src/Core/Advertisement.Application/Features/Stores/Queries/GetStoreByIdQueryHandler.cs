@@ -37,6 +37,8 @@ public class GetStoreByIdQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<
             CurrencyCode = currency?.Code,
             CurrencyName = currency?.Name,
             CurrencySymbol = currency?.Symbol,
+            WhatsAppNumber = store.WhatsAppNumber,
+            StoreHours = store.StoreHours,
         };
         return OperationResult<StoreResponse>.SuccessResult(response);
     }

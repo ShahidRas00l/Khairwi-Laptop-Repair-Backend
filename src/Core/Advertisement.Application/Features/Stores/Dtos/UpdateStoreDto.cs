@@ -7,5 +7,7 @@ public record UpdateStoreDto(
     string ContactPersonName,
     string ContactPersonEmail,
     string ContactPersonMobile,
-    int Status
+    int Status,
+    string? WhatsAppNumber,
+    string? StoreHours
 );

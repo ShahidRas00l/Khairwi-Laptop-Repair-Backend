@@ -35,4 +35,8 @@ public class Store : BaseEntity<int>
     public int? CurrencyId { get; set; }
 
     public Currency? Currency { get; set; }
+
+    public string? WhatsAppNumber { get; set; }
+
+    public string? StoreHours { get; set; }
 }

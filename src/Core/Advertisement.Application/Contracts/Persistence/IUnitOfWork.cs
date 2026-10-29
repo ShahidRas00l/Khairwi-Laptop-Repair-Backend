@@ -43,6 +43,7 @@ public interface IUnitOfWork
     public ICustomerQueryRepository CustomerQueryRepository { get; }
     public IPortalRepository PortalRepository { get; }
     public IEndUserRepository EndUserRepository { get; }
+    public IPortalContentRepository PortalContentRepository { get; }
     Task CommitAsync();
     ValueTask RollBackAsync();
 }

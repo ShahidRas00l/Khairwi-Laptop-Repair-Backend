@@ -19,6 +19,8 @@ public class UpdateStoreCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler
         store.ContactPersonEmail = request.Store.ContactPersonEmail;
         store.ContactPersonMobile = request.Store.ContactPersonMobile;
         store.Status = request.Store.Status;
+        store.WhatsAppNumber = request.Store.WhatsAppNumber;
+        store.StoreHours = request.Store.StoreHours;
 
         await unitOfWork.StoreRepository.UpdateAsync(store);
         return OperationResult<bool>.SuccessResult(true);
