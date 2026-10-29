@@ -21,6 +21,13 @@ public class ProductRepository(ApplicationDbContext db, IMapper mapper) : IProdu
     private static bool IsSerializedMainCategory(MainCategory mainCategory)
         => SerializedMainCategories.Contains(mainCategory);
 
+    // Catalog discount is a percentage (e.g. 10 = 10% off the selling price)
+    private static decimal EffectivePrice(ProductResponse p)
+    {
+        var discount = p.Discount ?? 0;
+        return discount > 0 ? p.SellingPrice * (1 - discount / 100m) : p.SellingPrice;
+    }
+
     public async Task CreateAsync(Product project)
     {
         await db.Products.AddAsync(project);
@@ -66,6 +73,11 @@ public class ProductRepository(ApplicationDbContext db, IMapper mapper) : IProdu
         if (pageParameters.BrandId.HasValue)
         {
             query = query.Where(p => p.BrandId == pageParameters.BrandId.Value);
+        }
+
+        if (pageParameters.BrandIds is { Count: > 0 })
+        {
+            query = query.Where(p => p.BrandId.HasValue && pageParameters.BrandIds.Contains(p.BrandId.Value));
         }
 
         if (pageParameters.CategoryId.HasValue)
@@ -153,6 +165,27 @@ public class ProductRepository(ApplicationDbContext db, IMapper mapper) : IProdu
             }
         }
 
+        // Price filter and sorting run on the mapped response so per-store price
+        // overrides and catalog discounts are already reflected (portal menu)
+        if (pageParameters.MinPrice.HasValue)
+        {
+            productResponses = [.. productResponses.Where(p => EffectivePrice(p) >= pageParameters.MinPrice.Value)];
+        }
+
+        if (pageParameters.MaxPrice.HasValue)
+        {
+            productResponses = [.. productResponses.Where(p => EffectivePrice(p) <= pageParameters.MaxPrice.Value)];
+        }
+
+        productResponses = pageParameters.SortBy switch
+        {
+            "price-asc" => [.. productResponses.OrderBy(EffectivePrice)],
+            "price-desc" => [.. productResponses.OrderByDescending(EffectivePrice)],
+            "savings" => [.. productResponses.OrderByDescending(p => p.Discount ?? 0)],
+            "name" => [.. productResponses.OrderBy(p => p.Name)],
+            _ => productResponses,
+        };
+
         // Apply IsMenu filter after stock calculation
         if (pageParameters.IsMenu)
         {
@@ -194,6 +227,11 @@ public class ProductRepository(ApplicationDbContext db, IMapper mapper) : IProdu
         if (pageParameters.BrandId.HasValue)
         {
             query = query.Where(p => p.BrandId == pageParameters.BrandId.Value);
+        }
+
+        if (pageParameters.BrandIds is { Count: > 0 })
+        {
+            query = query.Where(p => p.BrandId.HasValue && pageParameters.BrandIds.Contains(p.BrandId.Value));
         }
 
         if (pageParameters.CategoryId.HasValue)

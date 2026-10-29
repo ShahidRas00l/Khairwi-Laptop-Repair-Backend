@@ -63,6 +63,7 @@ public class ApplicationDbContext : IdentityDbContext<User, Role, int, UserClaim
     public DbSet<BookRepair> BookRepairs { get; set; }
     public DbSet<QuickFixRequest> QuickFixRequests { get; set; }
     public DbSet<CustomerQuery> CustomerQueries { get; set; }
+    public DbSet<PortalCartItem> PortalCartItems { get; set; }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

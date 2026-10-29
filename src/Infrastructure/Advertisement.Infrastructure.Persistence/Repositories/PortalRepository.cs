@@ -3,6 +3,7 @@ using Advertisement.Application.Contracts.Persistence;
 using Advertisement.Application.Features.BookRepairs.Dtos;
 using Advertisement.Application.Features.EndUsers;
 using Advertisement.Application.Features.Orders.Dto;
+using Advertisement.Application.Features.PortalCart;
 using Advertisement.Application.Models.ApiResult;
 using Advertisement.Domain.Entities;
 using Advertisement.Domain.Enums;
@@ -18,6 +19,74 @@ internal class PortalRepository(ApplicationDbContext dbContext, IMapper mapper) 
     // PageParameters bound from a query string defaults PageNumber to 0, which would make Skip() negative
     private static (int PageNumber, int PageSize) Paging(PageParameters p) =>
         (Math.Max(p.PageNumber, 1), p.PageSize > 0 ? p.PageSize : 10);
+
+    public async Task<List<PortalCartItemResponse>> GetCartAsync(int customerId)
+    {
+        var items = await _dbContext.PortalCartItems
+            .AsNoTracking()
+            .Include(c => c.Product)
+            .ThenInclude(p => p.Brand)
+            .Where(c => c.CustomerId == customerId && c.DeletedTime == null && c.Product.DeletedTime == null)
+            .OrderBy(c => c.CreatedTime)
+            .ToListAsync();
+
+        return items
+            .Select(c => new PortalCartItemResponse(
+                c.ProductId,
+                c.Product.Name,
+                c.Product.Image,
+                c.Product.Brand?.Name,
+                c.Product.ModelNumber,
+                c.Product.SellingPrice,
+                c.Product.Discount,
+                c.Product.Stock,
+                c.Quantity))
+            .ToList();
+    }
+
+    public Task<PortalCartItem?> GetCartItemAsync(int customerId, int productId)
+    {
+        return _dbContext.PortalCartItems
+            .FirstOrDefaultAsync(c => c.CustomerId == customerId && c.ProductId == productId && c.DeletedTime == null);
+    }
+
+    public Task<bool> CartProductExistsAsync(int productId)
+    {
+        return _dbContext.Products
+            .AnyAsync(p => p.Id == productId && p.DeletedTime == null);
+    }
+
+    public async Task AddCartItemAsync(PortalCartItem item)
+    {
+        await _dbContext.PortalCartItems.AddAsync(item);
+    }
+
+    public Task UpdateCartItemAsync(PortalCartItem item)
+    {
+        _dbContext.PortalCartItems.Update(item);
+        return Task.CompletedTask;
+    }
+
+    public Task RemoveCartItemAsync(PortalCartItem item)
+    {
+        item.DeletedTime = DateTime.UtcNow;
+        _dbContext.PortalCartItems.Update(item);
+        return Task.CompletedTask;
+    }
+
+    public async Task ClearCartAsync(int customerId)
+    {
+        var items = await _dbContext.PortalCartItems
+            .Where(c => c.CustomerId == customerId && c.DeletedTime == null)
+            .ToListAsync();
+
+        foreach (var item in items)
+        {
+            item.DeletedTime = DateTime.UtcNow;
+        }
+
+        _dbContext.PortalCartItems.UpdateRange(items);
+    }
 
     public async Task<PaginatedResponse<OrderListResponse>> GetOrdersByCustomerAsync(int customerId, PageParameters pageParameters)
     {

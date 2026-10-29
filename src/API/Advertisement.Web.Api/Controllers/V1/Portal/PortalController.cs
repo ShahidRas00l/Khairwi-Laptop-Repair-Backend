@@ -1,6 +1,7 @@
 using Advertisement.Application.Common;
 using Advertisement.Application.Features.CustomerQueries;
 using Advertisement.Application.Features.CustomerQueries.Dtos;
+using Advertisement.Application.Features.PortalCart;
 using Advertisement.Application.Features.PortalMe;
 using Advertisement.Application.Features.PortalOrders;
 using Advertisement.Application.Features.PortalRepairs;
@@ -103,6 +104,41 @@ public class PortalController(ISender sender) : BaseController
     public async Task<IActionResult> Queries([FromQuery] PageParameters pageParameters)
     {
         var result = await sender.Send(new MyCustomerQueriesQuery(pageParameters));
+        return base.OperationResult(result);
+    }
+
+    [HttpGet("ShopFacets")]
+    public async Task<IActionResult> ShopFacets([FromQuery] int? categoryId, [FromQuery] string? search)
+    {
+        var result = await sender.Send(new PortalShopFacetsQuery(categoryId, search));
+        return base.OperationResult(result);
+    }
+
+    [HttpGet("Cart")]
+    public async Task<IActionResult> Cart()
+    {
+        var result = await sender.Send(new PortalCartQuery());
+        return base.OperationResult(result);
+    }
+
+    [HttpPost("Cart/Items")]
+    public async Task<IActionResult> SaveCartItem([FromBody] SavePortalCartItemCommand command)
+    {
+        var result = await sender.Send(command);
+        return base.OperationResult(result);
+    }
+
+    [HttpDelete("Cart/Items/{productId}")]
+    public async Task<IActionResult> RemoveCartItem(int productId)
+    {
+        var result = await sender.Send(new RemovePortalCartItemCommand(productId));
+        return base.OperationResult(result);
+    }
+
+    [HttpDelete("Cart")]
+    public async Task<IActionResult> ClearCart()
+    {
+        var result = await sender.Send(new ClearPortalCartCommand());
         return base.OperationResult(result);
     }
 }
