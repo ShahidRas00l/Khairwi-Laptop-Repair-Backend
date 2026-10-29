@@ -380,7 +380,8 @@ public static class SalesReportService
 
     public static async Task<OperationResult<DashboardReportDto>> GetDashboardReportAsync(ApplicationDbContext dbContext, int storeId = 0)
     {
-        var today = DateTime.Today;
+        // CreatedTime is stored in UTC (ApplicationDbContext), so "today" must be UTC too
+        var today = DateTime.UtcNow.Date;
         var orders = await dbContext.Orders
             .Where(o => o.CreatedTime.Date == today && o.StoreId == storeId && o.DeletedTime == null)
             .ToListAsync();
