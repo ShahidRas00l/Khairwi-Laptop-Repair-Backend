@@ -1,7 +1,9 @@
 using Advertisement.Application.Features.StockAdjustments.Commands.Create;
 using Advertisement.Application.Features.StockAdjustments.Dto;
 using Advertisement.Application.Features.StockAdjustments.Queries.List;
+using Advertisement.Domain.Enums;
 using Advertisement.WebFramework.BaseController;
+using Advertisement.WebFramework.Filters;
 using Asp.Versioning;
 using Mediator;
 using Microsoft.AspNetCore.Authorization;
@@ -15,6 +17,7 @@ namespace Advertisement.Web.Api.Controllers.V1.Admin;
 [Route("api/v{version:apiVersion}/StockAdjustments")]
 public class StockAdjustmentsController(ISender sender) : BaseController
 {
+    [RequirePermission(AppPermission.StockAdjustments, AppPermission.Inventory)]
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateStockAdjustmentCommand command)
     {
@@ -22,6 +25,7 @@ public class StockAdjustmentsController(ISender sender) : BaseController
         return base.OperationResult(result);
     }
 
+    [RequirePermission(AppPermission.StockAdjustments)]
     [HttpGet]
     public async Task<IActionResult> List([FromQuery] StockAdjustmentPageParameters pageParameters)
     {

@@ -7,9 +7,11 @@ using Advertisement.Application.Features.Transactions.Queries.GetByRange;
 using Advertisement.Application.Features.Transactions.Queries.List;
 using Advertisement.Application.Features.Transactions.Queries.Stats;
 using Advertisement.Application.Features.Transactions.Queries.GetDetails;
+using Advertisement.Domain.Enums;
 using Advertisement.Infrastructure.Persistence;
 using Advertisement.Web.Api.Services;
 using Advertisement.WebFramework.BaseController;
+using Advertisement.WebFramework.Filters;
 using Asp.Versioning;
 using Mediator;
 using Microsoft.AspNetCore.Authorization;
@@ -18,6 +20,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Advertisement.Web.Api.Controllers.V1.Admin;
 
 [Authorize]
+[RequirePermission(AppPermission.Expense)]
 [ApiVersion("1")]
 [ApiController]
 [Route("api/v{version:apiVersion}/Transactions")]
@@ -74,7 +77,6 @@ public class TransactionsController(ISender sender, ApplicationDbContext dbConte
         return base.OperationResult(result);
     }
 
-    [AllowAnonymous]
     [HttpGet("Export")]
     public async Task<IActionResult> GenerateCalculatorPdf([FromQuery] GetTransactionsByRangeQuery query)
     {

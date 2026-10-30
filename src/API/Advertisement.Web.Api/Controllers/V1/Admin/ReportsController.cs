@@ -1,8 +1,10 @@
 using Advertisement.Application.Features.Stores.Queries;
+using Advertisement.Domain.Enums;
 using Advertisement.Infrastructure.Persistence;
 using Advertisement.Web.Api.Dtos;
 using Advertisement.Web.Api.Services;
 using Advertisement.WebFramework.BaseController;
+using Advertisement.WebFramework.Filters;
 using Asp.Versioning;
 using Mediator;
 using Microsoft.AspNetCore.Authorization;
@@ -10,6 +12,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Advertisement.Web.Api.Controllers.V1.Admin;
 
+[Authorize]
+[RequirePermission(AppPermission.Reports)]
 [ApiVersion("1")]
 [ApiController]
 [Route("api/v{version:apiVersion}/Reports")]

@@ -2,6 +2,8 @@ using Advertisement.Application.Features.DeviceLogs.Dto;
 using Advertisement.Application.Features.DeviceLogs.Queries.GetDeviceLogs;
 using Advertisement.Application.Models.ApiResult;
 using Advertisement.Application.Models.Common;
+using Advertisement.Domain.Enums;
+using Advertisement.WebFramework.Filters;
 using Asp.Versioning;
 using Mediator;
 using Microsoft.AspNetCore.Authorization;
@@ -10,6 +12,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Advertisement.Web.Api.Controllers.V1.Admin;
  
 [Authorize]
+[RequirePermission(AppPermission.DeviceLogs)]
 [ApiVersion("1")]
 [ApiController]
 [Route("api/v{version:apiVersion}/DeviceLogs")]

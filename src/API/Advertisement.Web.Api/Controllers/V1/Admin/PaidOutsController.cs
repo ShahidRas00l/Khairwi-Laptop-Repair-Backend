@@ -3,7 +3,9 @@ using Advertisement.Application.Features.PaidOut.Commands.Delete;
 using Advertisement.Application.Features.PaidOut.Commands.Update;
 using Advertisement.Application.Features.PaidOut.Dto;
 using Advertisement.Application.Features.PaidOut.Queries.List;
+using Advertisement.Domain.Enums;
 using Advertisement.WebFramework.BaseController;
+using Advertisement.WebFramework.Filters;
 using Asp.Versioning;
 using Mediator;
 using Microsoft.AspNetCore.Authorization;
@@ -12,6 +14,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Advertisement.Web.Api.Controllers.V1.Admin;
 
 [Authorize]
+[RequirePermission(AppPermission.PaidOuts)]
 [ApiVersion("1")]
 [ApiController]
 [Route("api/v{version:apiVersion}/PaidOuts")]
