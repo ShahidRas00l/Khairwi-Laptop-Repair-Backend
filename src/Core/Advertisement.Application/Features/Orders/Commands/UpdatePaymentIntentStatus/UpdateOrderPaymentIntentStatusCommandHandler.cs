@@ -1,11 +1,12 @@
 using Advertisement.Application.Contracts.Persistence;
 using Advertisement.Application.Contracts.Services;
 using Advertisement.Application.Models.Common;
+using Advertisement.Application.Services;
 using Mediator;
 
 namespace Advertisement.Application.Features.Orders.Commands.UpdatePaymentIntentStatus;
 
-public class UpdateOrderPaymentIntentStatusCommandHandler(IUnitOfWork unitOfWork, IDojoPaymentService dojoPaymentService) : IRequestHandler<UpdateOrderPaymentIntentStatusCommand, OperationResult<bool>>
+public class UpdateOrderPaymentIntentStatusCommandHandler(IUnitOfWork unitOfWork, IDojoPaymentService dojoPaymentService, IOrderStockService orderStockService) : IRequestHandler<UpdateOrderPaymentIntentStatusCommand, OperationResult<bool>>
 {
     public async ValueTask<OperationResult<bool>> Handle(UpdateOrderPaymentIntentStatusCommand request, CancellationToken cancellationToken)
     {
@@ -34,6 +35,10 @@ public class UpdateOrderPaymentIntentStatusCommandHandler(IUnitOfWork unitOfWork
         }
         else if (string.Equals(paymentIntent.Status, "Canceled", StringComparison.OrdinalIgnoreCase))
         {
+            // Card payments are saved as Pending after the stock was already deducted
+            if (order.Status is 1 or 4)
+                await orderStockService.RestoreFullOrderAsync(order, order.Id, "Card payment cancelled", cancellationToken);
+
             order.Status = 2; // Void
         }
 

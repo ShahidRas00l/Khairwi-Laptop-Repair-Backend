@@ -33,6 +33,25 @@ public class CreateOrderCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, I
 
         var currentProducts = await unitOfWork.ProductRepository.GetProductsAsync([.. request.Items.Select(i => i.Id)], storeId);
 
+        if (request.Status != 2)
+        {
+            // Product-level stock checks ignore variants, so validate the exact batch pool before saving
+            foreach (var item in request.Items)
+            {
+                var product = currentProducts.First(p => p.Id == item.Id);
+                if (!product.IsNonSerializedItem())
+                    continue;
+
+                var batches = item.VariantId.HasValue
+                    ? await unitOfWork.ProductStockRepository.GetByProductIdWithVariantAsync(product.Id, item.VariantId, cancellationToken, product.IsDefault ? storeId : null)
+                    : await unitOfWork.ProductStockRepository.GetByProductIdAsync(product.Id, cancellationToken, product.IsDefault ? storeId : null);
+
+                var available = batches.Where(b => b.RemainingQuantity > 0).Sum(b => b.RemainingQuantity);
+                if (available < item.Quantity)
+                    return OperationResult<OrderDetailsResponse>.FailureResult($"{product.Name} has only {available} unit(s) available in stock.");
+            }
+        }
+
         var invoice = mapper.Map<Order>(request);
         invoice.Items.ForEach(item =>
         {

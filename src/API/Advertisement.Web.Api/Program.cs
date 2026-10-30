@@ -43,6 +43,7 @@ builder.Services.AddControllers(options =>
     options.Filters.Add(typeof(ContentResultFilterAttribute));
     options.Filters.Add(typeof(ModelStateValidationAttribute));
     options.Filters.Add(typeof(BadRequestResultFilterAttribute));
+    options.Filters.Add(typeof(CustomerRoleRestrictionFilter));
 
 }).ConfigureApiBehaviorOptions(options =>
 {

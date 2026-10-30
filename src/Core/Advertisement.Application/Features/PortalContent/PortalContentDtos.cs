@@ -1,5 +1,3 @@
-using Advertisement.Application.Features.Products.Dto;
-
 namespace Advertisement.Application.Features.PortalContent;
 
 public record PortalSectionResponse(
@@ -58,7 +56,7 @@ public record PortalHomeSection(
     int Id,
     string Title,
     int Type,
-    List<ProductResponse> Products
+    List<PortalProductResponse> Products
 );
 
 public record PortalHomeResponse(

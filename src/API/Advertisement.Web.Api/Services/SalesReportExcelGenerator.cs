@@ -21,7 +21,7 @@ public static class SalesReportExcelGenerator
             .ToListAsync();
 
         var returns = await dbContext.Returns
-            .Where(r => r.CreatedTime.Date >= fromDate.Date && r.CreatedTime.Date <= toDate.Date && r.StoreId == storeId)
+            .Where(r => r.CreatedTime.Date >= fromDate.Date && r.CreatedTime.Date <= toDate.Date && r.StoreId == storeId && r.DeletedTime == null)
             .ToListAsync();
 
         for (var date = fromDate.Date; date <= toDate.Date; date = date.AddDays(1))

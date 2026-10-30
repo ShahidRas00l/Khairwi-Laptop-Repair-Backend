@@ -13,13 +13,13 @@ using Microsoft.AspNetCore.Mvc;
 namespace Advertisement.Web.Api.Controllers.V1.Admin;
 
 [Authorize]
-[RequirePermission(AppPermission.Reports)]
 [ApiVersion("1")]
 [ApiController]
 [Route("api/v{version:apiVersion}/Reports")]
 public class ReportsController(ApplicationDbContext dbContext, ISender sender) : BaseController
 {
 
+    [RequirePermission(AppPermission.Reports)]
     [HttpGet("SalesExcel")]
     public async Task<IActionResult> GetSalesReportExcel([FromQuery] DateTime fromDate, [FromQuery] DateTime toDate, [FromQuery] int storeId)
     {
@@ -35,6 +35,7 @@ public class ReportsController(ApplicationDbContext dbContext, ISender sender) :
             fileName);
     }
 
+    [RequirePermission(AppPermission.Reports)]
     [HttpGet("SoldItemsExcel")]
     public async Task<IActionResult> GetSalesReportExcelV2([FromQuery] DateTime fromDate, [FromQuery] DateTime toDate, [FromQuery] int storeId)
     {
@@ -54,6 +55,7 @@ public class ReportsController(ApplicationDbContext dbContext, ISender sender) :
             fileName);
     }
 
+    [RequirePermission(AppPermission.Reports)]
     [HttpPost("CashSalesExcel")]
     public async Task<IActionResult> GetCashSalesReportExcel([FromBody] MonthlyCashReportRequestDto request)
     {
@@ -72,6 +74,7 @@ public class ReportsController(ApplicationDbContext dbContext, ISender sender) :
             fileName);
     }
 
+    [RequirePermission(AppPermission.Reports)]
     [HttpGet("SingleDaySales")]
     public async Task<IActionResult> GetSingleDaySales([FromQuery] DateTime? date, [FromQuery] int storeId)
     {
@@ -80,6 +83,7 @@ public class ReportsController(ApplicationDbContext dbContext, ISender sender) :
         return base.OperationResult(result);
     }
 
+    [RequirePermission(AppPermission.Reports)]
     [HttpGet("DateRangeSales")]
     public async Task<IActionResult> GetDateRangeSales([FromQuery] DateTime fromDate, [FromQuery] DateTime toDate, [FromQuery] List<int>? storeIds = null)
     {
@@ -88,6 +92,7 @@ public class ReportsController(ApplicationDbContext dbContext, ISender sender) :
         return base.OperationResult(result);
     }
 
+    [RequirePermission(AppPermission.Reports)]
     [HttpGet("AllStoresSingleDaySales")]
     public async Task<IActionResult> GetAllStoresSingleDaySales([FromQuery] DateTime? date)
     {
@@ -96,6 +101,7 @@ public class ReportsController(ApplicationDbContext dbContext, ISender sender) :
         return base.OperationResult(result);
     }
 
+    [RequirePermission(AppPermission.Reports)]
     [HttpGet("WeeklySales")]
     public async Task<IActionResult> GetWeeklySales([FromQuery] DateTime? weekStart, [FromQuery] int storeId)
     {
@@ -103,7 +109,7 @@ public class ReportsController(ApplicationDbContext dbContext, ISender sender) :
         return base.OperationResult(result);
     }
 
-    [AllowAnonymous]
+    [RequirePermission(AppPermission.Dashboard, AppPermission.Reports)]
     [HttpGet("Dashboard")]
     public async Task<IActionResult> Dashboard([FromQuery] int storeId)
     {
@@ -111,6 +117,7 @@ public class ReportsController(ApplicationDbContext dbContext, ISender sender) :
         return base.OperationResult(result);
     }
 
+    [RequirePermission(AppPermission.Reports)]
     [HttpGet("Purchases")]
     public async Task<IActionResult> GetPurchaseReport([FromQuery] DateTime? fromDate, [FromQuery] DateTime? toDate)
     {
@@ -118,6 +125,7 @@ public class ReportsController(ApplicationDbContext dbContext, ISender sender) :
         return base.OperationResult(result);
     }
 
+    [RequirePermission(AppPermission.Reports)]
     [HttpGet("SoldItems/Export")]
     public async Task<IActionResult> GetProductsSoldExcel([FromQuery] DateTime fromDate, [FromQuery] DateTime toDate, [FromQuery] int storeId)
     {

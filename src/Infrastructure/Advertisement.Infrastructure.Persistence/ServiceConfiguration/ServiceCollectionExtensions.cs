@@ -24,6 +24,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<Advertisement.Application.Services.IDeviceLogService, Advertisement.Application.Services.DeviceLogService>();
         services.AddScoped<Advertisement.Application.Services.IStockManagementService, Advertisement.Application.Services.StockManagementService>();
         services.AddScoped<Advertisement.Application.Services.IPortalContextService, Advertisement.Application.Services.PortalContextService>();
+        services.AddScoped<Advertisement.Application.Services.IOrderStockService, Advertisement.Application.Services.OrderStockService>();
         services.AddScoped<IFileService, FileService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddDbContext<ApplicationDbContext>(options =>

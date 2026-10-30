@@ -7,12 +7,12 @@ using Mediator;
 namespace Advertisement.Application.Features.PortalContent;
 
 // Public storefront catalog: always scoped to the portal store, never to the caller
-public record PortalProductsQuery(ProductsPageParameters PageParameters) : IRequest<OperationResult<PaginatedResponse<ProductResponse>>>;
+public record PortalProductsQuery(ProductsPageParameters PageParameters) : IRequest<OperationResult<PaginatedResponse<PortalProductResponse>>>;
 
 public class PortalProductsQueryHandler(IUnitOfWork unitOfWork)
-    : IRequestHandler<PortalProductsQuery, OperationResult<PaginatedResponse<ProductResponse>>>
+    : IRequestHandler<PortalProductsQuery, OperationResult<PaginatedResponse<PortalProductResponse>>>
 {
-    public async ValueTask<OperationResult<PaginatedResponse<ProductResponse>>> Handle(PortalProductsQuery request, CancellationToken cancellationToken)
+    public async ValueTask<OperationResult<PaginatedResponse<PortalProductResponse>>> Handle(PortalProductsQuery request, CancellationToken cancellationToken)
     {
         request.PageParameters.StoreId = request.PageParameters.StoreId is > 0
             ? request.PageParameters.StoreId
@@ -22,6 +22,12 @@ public class PortalProductsQueryHandler(IUnitOfWork unitOfWork)
 
         var products = await unitOfWork.ProductRepository.GetAllAsync(request.PageParameters);
 
-        return OperationResult<PaginatedResponse<ProductResponse>>.SuccessResult(products);
+        var response = new PaginatedResponse<PortalProductResponse>(
+            [.. products.Items.Select(PortalProductResponse.From)],
+            products.TotalCount,
+            products.PageNumber,
+            request.PageParameters.PageSize);
+
+        return OperationResult<PaginatedResponse<PortalProductResponse>>.SuccessResult(response);
     }
 }

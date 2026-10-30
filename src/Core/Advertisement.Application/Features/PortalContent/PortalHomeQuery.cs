@@ -30,7 +30,7 @@ public class PortalHomeQueryHandler(IPortalContextService portalContext, IUnitOf
             PageSize = 500,
         });
 
-        var all = catalog.Items;
+        var all = catalog.Items.Select(PortalProductResponse.From).ToList();
 
         var sections = await unitOfWork.PortalContentRepository.GetSectionsAsync(storeId);
         var sectionResponses = sections
@@ -95,7 +95,7 @@ public class PortalHomeQueryHandler(IPortalContextService portalContext, IUnitOf
             hotSelling));
     }
 
-    private static List<ProductResponse> ResolveProducts(Domain.Entities.PortalSection section, List<ProductResponse> all) =>
+    private static List<PortalProductResponse> ResolveProducts(Domain.Entities.PortalSection section, List<PortalProductResponse> all) =>
         section.Type switch
         {
             PortalSectionType.Trending => all.Where(p => p.IsTrending).ToList(),
@@ -107,7 +107,7 @@ public class PortalHomeQueryHandler(IPortalContextService portalContext, IUnitOf
             _ => [],
         };
 
-    private static decimal EffectivePrice(ProductResponse p)
+    private static decimal EffectivePrice(PortalProductResponse p)
     {
         var discount = p.Discount ?? 0;
         return discount > 0 ? p.SellingPrice * (1 - discount / 100m) : p.SellingPrice;
