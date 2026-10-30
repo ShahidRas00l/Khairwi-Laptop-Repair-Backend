@@ -1,6 +1,7 @@
 using Advertisement.Application.Contracts.Persistence;
 using Advertisement.Application.Contracts.Services;
 using Advertisement.Application.Models.Common;
+using Advertisement.Domain.Entities;
 using Mediator;
 
 namespace Advertisement.Application.Features.Products.Commands.Update;
@@ -17,6 +18,8 @@ public class UpdateProductCommandHandler(IUnitOfWork unitOfWork, IFileService fi
 
         if (product.IsDefault && identityService.GetStoreId() != 0)
             return OperationResult<bool>.FailureResult("Default product cannot be updated by store users.");
+
+        var previousStock = product.Stock;
 
         product.Name = request.Name;
         product.ModelNumber = request.ModelNumber;
@@ -45,8 +48,31 @@ public class UpdateProductCommandHandler(IUnitOfWork unitOfWork, IFileService fi
             (_, _, product.Image) = await fileService.UploadFileAsync(request.Image, "Products");
         }
 
+        if (request.Stock != previousStock)
+        {
+            product.ModifiedDate = DateTime.UtcNow;
+        }
+
         await unitOfWork.ProductRepository.UpdateAsync(product);
 
+        // Stock edits made through the product form must appear in the Adjustments audit trail
+        if (request.Stock != previousStock)
+        {
+            var adjustment = new StockAdjustment
+            {
+                ProductId = product.Id,
+                Quantity = Math.Abs(request.Stock - previousStock),
+                PreviousQuantity = previousStock,
+                NewQuantity = request.Stock,
+                Type = request.Stock > previousStock ? StockAdjustmentType.Increase : StockAdjustmentType.Decrease,
+                Reason = "Stock updated from product edit",
+                AdjustedById = identityService.GetUserId(),
+                AdjustmentDateTime = DateTime.UtcNow,
+                StoreId = product.StoreId,
+            };
+
+            await unitOfWork.StockAdjustmentRepository.CreateAsync(adjustment);
+        }
 
         return OperationResult<bool>.SuccessResult(true);
     }
