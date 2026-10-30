@@ -15,7 +15,7 @@ public record RemovePortalCartItemCommand(int ProductId) : IRequest<OperationRes
 
 public record ClearPortalCartCommand : IRequest<OperationResult<bool>>;
 
-public record PortalShopFacetsQuery(int? CategoryId, string? Search) : IRequest<OperationResult<ShopFacetsResponse>>;
+public record PortalShopFacetsQuery(int? CategoryId, string? Search, int? StoreId = null) : IRequest<OperationResult<ShopFacetsResponse>>;
 
 public class PortalCartQueryHandler(IPortalContextService portalContext, IUnitOfWork unitOfWork)
     : IRequestHandler<PortalCartQuery, OperationResult<List<PortalCartItemResponse>>>
@@ -126,13 +126,11 @@ public class PortalShopFacetsQueryHandler(IPortalContextService portalContext, I
     public async ValueTask<OperationResult<ShopFacetsResponse>> Handle(PortalShopFacetsQuery request, CancellationToken cancellationToken)
     {
         var identity = await portalContext.ResolveAsync();
-        if (identity is null)
-            return OperationResult<ShopFacetsResponse>.FailureResult("No customer account found for this login");
 
         var pageParameters = new Features.Products.Dto.ProductsPageParameters
         {
             IsMenu = true,
-            StoreId = identity.StoreId,
+            StoreId = identity?.StoreId ?? request.StoreId ?? 1,
             CategoryId = request.CategoryId,
             Search = request.Search,
         };

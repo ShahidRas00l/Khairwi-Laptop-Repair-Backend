@@ -11,6 +11,8 @@ public record ProductsPageParameters : PageParameters
 
     public int? CategoryId { get; set; }
 
+    public int? MainCategory { get; set; }
+
     public int? Status { get; set; }
 
     public string? Search { get; set; }

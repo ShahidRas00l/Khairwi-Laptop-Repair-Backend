@@ -6,6 +6,7 @@ using Advertisement.Application.Features.PortalContent;
 using Advertisement.Application.Features.PortalMe;
 using Advertisement.Application.Features.PortalOrders;
 using Advertisement.Application.Features.PortalRepairs;
+using Advertisement.Application.Features.Products.Dto;
 using Advertisement.Application.Features.QuickFixes;
 using Advertisement.Application.Features.QuickFixes.Dtos;
 using Advertisement.Application.Features.BookRepairs.Dtos;
@@ -108,6 +109,15 @@ public class PortalController(ISender sender) : BaseController
         return base.OperationResult(result);
     }
 
+    [AllowAnonymous]
+    [HttpGet("Products")]
+    public async Task<IActionResult> Products([FromQuery] ProductsPageParameters pageParameters)
+    {
+        var result = await sender.Send(new PortalProductsQuery(pageParameters));
+        return base.OperationResult(result);
+    }
+
+    [AllowAnonymous]
     [HttpGet("ShopFacets")]
     public async Task<IActionResult> ShopFacets([FromQuery] int? categoryId, [FromQuery] string? search)
     {
@@ -115,6 +125,7 @@ public class PortalController(ISender sender) : BaseController
         return base.OperationResult(result);
     }
 
+    [AllowAnonymous]
     [HttpGet("Home")]
     public async Task<IActionResult> Home()
     {
@@ -122,6 +133,7 @@ public class PortalController(ISender sender) : BaseController
         return base.OperationResult(result);
     }
 
+    [AllowAnonymous]
     [HttpGet("Blogs")]
     public async Task<IActionResult> Blogs()
     {
@@ -129,6 +141,7 @@ public class PortalController(ISender sender) : BaseController
         return base.OperationResult(result);
     }
 
+    [AllowAnonymous]
     [HttpGet("Blogs/{slug}")]
     public async Task<IActionResult> BlogDetails(string slug)
     {

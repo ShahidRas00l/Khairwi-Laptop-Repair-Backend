@@ -7,11 +7,12 @@ using Mediator;
 
 namespace Advertisement.Application.Features.PortalContent;
 
-public record PortalHomeQuery : IRequest<OperationResult<PortalHomeResponse>>;
+// StoreId is only used for anonymous storefront browsing (no signed-in customer)
+public record PortalHomeQuery(int? StoreId = null) : IRequest<OperationResult<PortalHomeResponse>>;
 
-public record PortalBlogsQuery : IRequest<OperationResult<List<BlogPostResponse>>>;
+public record PortalBlogsQuery(int? StoreId = null) : IRequest<OperationResult<List<BlogPostResponse>>>;
 
-public record PortalBlogDetailsQuery(string Slug) : IRequest<OperationResult<BlogPostResponse?>>;
+public record PortalBlogDetailsQuery(string Slug, int? StoreId = null) : IRequest<OperationResult<BlogPostResponse?>>;
 
 public class PortalHomeQueryHandler(IPortalContextService portalContext, IUnitOfWork unitOfWork)
     : IRequestHandler<PortalHomeQuery, OperationResult<PortalHomeResponse>>
@@ -19,10 +20,7 @@ public class PortalHomeQueryHandler(IPortalContextService portalContext, IUnitOf
     public async ValueTask<OperationResult<PortalHomeResponse>> Handle(PortalHomeQuery request, CancellationToken cancellationToken)
     {
         var identity = await portalContext.ResolveAsync();
-        if (identity is null)
-            return OperationResult<PortalHomeResponse>.FailureResult("No customer account found for this login");
-
-        var storeId = identity.StoreId;
+        var storeId = identity?.StoreId ?? request.StoreId ?? 1;
 
         var catalog = await unitOfWork.ProductRepository.GetAllAsync(new ProductsPageParameters
         {
@@ -123,10 +121,9 @@ public class PortalBlogQueriesHandler(IPortalContextService portalContext, IUnit
     public async ValueTask<OperationResult<List<BlogPostResponse>>> Handle(PortalBlogsQuery request, CancellationToken cancellationToken)
     {
         var identity = await portalContext.ResolveAsync();
-        if (identity is null)
-            return OperationResult<List<BlogPostResponse>>.FailureResult("No customer account found for this login");
+        var storeId = identity?.StoreId ?? request.StoreId ?? 1;
 
-        var posts = (await unitOfWork.PortalContentRepository.GetBlogPostsAsync(identity.StoreId))
+        var posts = (await unitOfWork.PortalContentRepository.GetBlogPostsAsync(storeId))
             .Where(b => b.IsPublished)
             .Select(b => new BlogPostResponse(b.Id, b.Title, b.Slug, b.ImageUrl, b.Content, b.IsPublished, b.CreatedTime))
             .ToList();
@@ -137,10 +134,9 @@ public class PortalBlogQueriesHandler(IPortalContextService portalContext, IUnit
     public async ValueTask<OperationResult<BlogPostResponse?>> Handle(PortalBlogDetailsQuery request, CancellationToken cancellationToken)
     {
         var identity = await portalContext.ResolveAsync();
-        if (identity is null)
-            return OperationResult<BlogPostResponse?>.FailureResult("No customer account found for this login");
+        var storeId = identity?.StoreId ?? request.StoreId ?? 1;
 
-        var post = await unitOfWork.PortalContentRepository.GetBlogPostBySlugAsync(request.Slug, identity.StoreId);
+        var post = await unitOfWork.PortalContentRepository.GetBlogPostBySlugAsync(request.Slug, storeId);
         if (post is null)
             return OperationResult<BlogPostResponse?>.NotFoundResult("Blog post not found");
 

@@ -85,6 +85,12 @@ public class ProductRepository(ApplicationDbContext db, IMapper mapper) : IProdu
             query = query.Where(p => p.CategoryId == pageParameters.CategoryId.Value);
         }
 
+        if (pageParameters.MainCategory.HasValue)
+        {
+            var mainCategory = (MainCategory)pageParameters.MainCategory.Value;
+            query = query.Where(p => p.Category.MainCategory == mainCategory);
+        }
+
         if (!string.IsNullOrEmpty(pageParameters.Search))
         {
             query = query.Where(p => p.Name.Contains(pageParameters.Search));

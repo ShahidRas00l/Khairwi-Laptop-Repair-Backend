@@ -18,7 +18,16 @@ public class PortalContextService(IUnitOfWork unitOfWork, IIdentityService ident
 {
     public async Task<PortalIdentity?> ResolveAsync()
     {
-        var userId = identityService.GetUserId();
+        // Anonymous visitors browse the public storefront: no identity, no customer
+        int userId;
+        try
+        {
+            userId = identityService.GetUserId();
+        }
+        catch (Exception)
+        {
+            return null;
+        }
 
         var customer = await unitOfWork.CustomerRepository.GetByUserIdAsync(userId);
         if (customer is null)
